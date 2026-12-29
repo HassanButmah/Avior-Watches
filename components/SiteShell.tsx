@@ -55,6 +55,7 @@ export default function SiteShell({
             {[
               ["/", "Home"],
               ["/collections", "Collection"],
+              ["/instagram", "Instagram"],
               ["/about", "Our story"],
               ["/contact", "Contact"],
             ].map(([href, name]) => (

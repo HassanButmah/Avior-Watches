@@ -5,9 +5,9 @@ import { getSettings } from "@/lib/data";
 export const dynamic = "force-dynamic";
 export const metadata = {
   metadataBase: new URL("https://avior-watches.vercel.app"),
-  title: "Avior Store · Eyewear & Watches",
+  title: "Avior Store · Watches, Eyewear, Bags & Gifts",
   description:
-    "Shop sunglasses and watches in Kharas, Palestine. متجر أفيور، خاراس",
+    "Shop watches, sunglasses, bags, accessories and gifts in Kharas, Palestine. متجر أفيور، خاراس",
   openGraph: { images: ["/shop/671-0.jpg"] },
 };
 export default async function Layout({

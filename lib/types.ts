@@ -1,4 +1,4 @@
-export type Category = 'watches' | 'bracelets' | 'accessories';
+export type Category = "watches" | "bracelets" | "accessories";
 
 export interface Product {
   id: number;
@@ -7,6 +7,7 @@ export interface Product {
   category: Category | string;
   price: number;
   image: string;
+  source?: string;
   description: string;
   descriptionAr: string;
   features: string[];
@@ -23,4 +24,3 @@ export interface Settings {
     text: string;
   };
 }
-

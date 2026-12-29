@@ -97,6 +97,8 @@ export default function ProductForm({
             onChange={(e) => update("category", e.target.value)}
             className="rounded-2xl border border-white/10 bg-carbon-deep px-4 py-3 text-white outline-none focus:border-gold"
           >
+            <option value="bags">Bags</option>
+            <option value="gifts">Gifts</option>
             <option value="eyewear">Eyewear</option>
             <option value="watches">Watches</option>
             <option value="bracelets">Bracelets</option>

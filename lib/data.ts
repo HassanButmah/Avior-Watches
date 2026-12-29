@@ -1,9 +1,24 @@
+import albums from "@/data/albums.json";
 import { Pool } from "pg";
 import { cache } from "react";
 import catalog from "@/data/products.json";
 import defaults from "@/data/settings.json";
 import type { Settings, Product } from "./types";
 
+// Each reference identifies a photo, not necessarily a distinct model.
+const frames: Product[] = albums.map((n) => ({
+  id: 10000 + n,
+  category: "eyewear",
+  price: 0,
+  inStock: true,
+  features: [],
+  image: "/shop/albums/" + n + ".jpg",
+  name: "Frame №" + n,
+  nameAr: "نظارات " + (n < 539 ? "رجالي" : "ستاتي") + " رقم " + n,
+  source: "https://t.me/aviorluxury/" + n + "?single",
+  description: "Confirm frame, packaging and price with Avior.",
+  descriptionAr: "اسأل عن توفّر الموديل والعلبة والسعر.",
+}));
 const db = process.env.DATABASE_URL
   ? new Pool({
       connectionString: process.env.DATABASE_URL,
@@ -39,7 +54,9 @@ const rows = cache(async () => {
   }
 });
 export async function getProducts(): Promise<Product[]> {
-  const items = new Map<number, Product>(catalog.map((p) => [p.id, p]));
+  const items = new Map<number, Product>(
+    [...catalog, ...frames].map((p) => [p.id, p]),
+  );
   for (const { id, payload } of await rows())
     if (id > 0) {
       if (payload) items.set(id, payload);

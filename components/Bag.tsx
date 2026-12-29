@@ -12,7 +12,9 @@ export function Detail({ p, phone }: { p: Product; phone: string }) {
     p.id;
   return (
     <section className="wrap split">
-      <div className="shot">
+      <div
+        className={p.image.includes("/instagram/") ? "shot vertical" : "shot"}
+      >
         <Image priority fill src={p.image} alt={p.name} />
       </div>
       <article>
@@ -30,7 +32,9 @@ export function Detail({ p, phone }: { p: Product; phone: string }) {
         ))}
         <b>
           {price(p)}
-          {p.category === "eyewear" && p.inStock ? " · standard box" : ""}
+          {p.category === "eyewear" && p.price > 0 && p.inStock
+            ? " · standard box"
+            : ""}
         </b>
         {p.price > 0 && p.inStock && (
           <button
@@ -56,6 +60,14 @@ export function Detail({ p, phone }: { p: Product; phone: string }) {
         >
           Ask on WhatsApp ↗
         </a>
+        {p.source && (
+          <a href={p.source} target="_blank" rel="noopener noreferrer">
+            {p.source.includes("instagram.com")
+              ? "View on Instagram"
+              : "View on Telegram"}{" "}
+            ↗
+          </a>
+        )}
       </article>
     </section>
   );
@@ -69,7 +81,7 @@ export function Bag({
   drawer?: boolean;
   checkout?: boolean;
   phone?: string;
-  products?: Product[];
+  products?: Pick<Product, "id" | "category" | "inStock" | "price">[];
 }) {
   const c = useCartStore(),
     [gift, choose] = useState(false),

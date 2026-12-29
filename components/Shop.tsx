@@ -73,7 +73,7 @@ export function Cards({ items }: { items: Product[] }) {
   return (
     <div className="catalog">
       {items.map((p) => (
-        <Link key={p.id} href={"/collections/" + p.id}>
+        <Link prefetch={false} key={p.id} href={"/collections/" + p.id}>
           <div className="shot">
             <Image fill src={p.image} alt={p.nameAr} />
           </div>
@@ -85,56 +85,5 @@ export function Cards({ items }: { items: Product[] }) {
         </Link>
       ))}
     </div>
-  );
-}
-export function Collection({ items }: { items: Product[] }) {
-  const [q, search] = useState(""),
-    [cat, filter] = useState("all");
-  const result = items.filter(
-    (p) =>
-      (cat === "all" || cat === p.category) &&
-      [p.name, p.nameAr, p.category, p.id]
-        .join(" ")
-        .toLowerCase()
-        .includes(q.toLowerCase().trim()),
-  );
-  return (
-    <section className="wrap">
-      <h1>Collection</h1>
-      <div className="between filters">
-        <div className="row">
-          {Array.from(new Set(["all", ...items.map((p) => p.category)])).map(
-            (c) => (
-              <button
-                aria-pressed={cat === c}
-                key={c}
-                onClick={() => filter(c)}
-              >
-                {c}
-              </button>
-            ),
-          )}
-        </div>
-        <input
-          type="search"
-          aria-label="Search"
-          placeholder="Search  /  بحث"
-          value={q}
-          onChange={(e) => search(e.target.value)}
-        />
-      </div>
-      {result.length ? (
-        <Cards items={result} />
-      ) : (
-        <button
-          onClick={() => {
-            search("");
-            filter("all");
-          }}
-        >
-          No matches. Clear filters ↗
-        </button>
-      )}
-    </section>
   );
 }

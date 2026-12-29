@@ -377,3 +377,79 @@ body:has(dialog[open]) {
     transform: none !important;
   }
 }
+.store .categories {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 32px 0;
+  align-items: center;
+  gap: 8px;
+}
+.store .categories a,
+.store form button {
+  border-radius: 32px;
+  border: 1px solid var(--edge);
+  padding: 10px 16px;
+  min-height: 44px;
+  text-transform: capitalize;
+}
+.store .categories a[aria-current],
+.store .categories a:hover,
+.store form button {
+  background: var(--ink);
+  color: var(--bg);
+  text-decoration: none;
+}
+.store .stories {
+  font-size: var(--xs);
+  margin: 24px 0;
+}
+.stories small {
+  margin-right: 16px;
+}
+.store .vertical {
+  aspect-ratio: 4/5;
+  background: var(--edge);
+}
+.store .vertical img {
+  object-fit: contain;
+}
+.store .journal .shot {
+  aspect-ratio: 3/4;
+}
+.journal a + a {
+  display: block;
+  margin-top: 8px;
+  font-size: var(--xs);
+  text-decoration: underline;
+}
+.store .filters form {
+  min-width: 0;
+  gap: 8px;
+}
+.store .filters input {
+  min-width: 0;
+  width: 100%;
+}
+@media (max-width: 1080px) {
+  .store nav {
+    gap: 16px;
+  }
+  .store header {
+    padding-inline: 3vw;
+  }
+}
+@media (max-width: 600px) {
+  .store .categories a {
+    font-size: var(--xs);
+    padding: 10px 12px;
+  }
+  .store .journal {
+    gap: 24px 12px;
+  }
+  .store .catalog .between {
+    line-height: 1.45;
+  }
+  .store .categories {
+    margin-block: 24px;
+  }
+}
