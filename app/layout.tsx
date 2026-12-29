@@ -1,29 +1,32 @@
-import type { Metadata } from 'next';
-import type { ReactNode } from 'react';
-import './globals.css';
-import SiteShell from '@/components/SiteShell';
-import { getSettings } from '@/lib/data';
-
-export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://avior.vercel.app'),
-  title: 'Avior Watches | Luxury Timepieces from Hebron, Palestine',
+import "./globals.css";
+import "./shop.css";
+import SiteShell from "@/components/SiteShell";
+import { getSettings } from "@/lib/data";
+export const dynamic = "force-dynamic";
+export const metadata = {
+  metadataBase: new URL("https://avior-watches.vercel.app"),
+  title: "Avior Store · Eyewear & Watches",
   description:
-    'Avior — Premium luxury watches and accessories. Crafted for eternity. Born in Hebron, Palestine. مصنوعة للأبد',
-  openGraph: {
-    title: 'Avior Watches | Luxury Timepieces from Hebron, Palestine',
-    description: 'Premium luxury watches and accessories. Crafted for eternity.',
-    images: ['/images/watch-assembled.jpg'],
-    type: 'website',
-  },
+    "Shop sunglasses and watches in Kharas, Palestine. متجر أفيور، خاراس",
+  openGraph: { images: ["/shop/671-0.jpg"] },
 };
-
-export default async function RootLayout({ children }: { children: ReactNode }) {
-  const settings = await getSettings();
-
+export default async function Layout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
-    <html lang="en">
-      <body className="font-body antialiased">
-        <SiteShell settings={settings}>{children}</SiteShell>
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{document.documentElement.dataset.mode=localStorage.getItem('avior-mode')||'auto'}catch{}",
+          }}
+        />
+      </head>
+      <body>
+        <SiteShell settings={await getSettings()}>{children}</SiteShell>
       </body>
     </html>
   );

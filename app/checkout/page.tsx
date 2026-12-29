@@ -1,8 +1,11 @@
-import { getSettings } from '@/lib/data';
-import CheckoutPageClient from '@/components/CheckoutPageClient';
-
-export default async function CheckoutPage() {
-  const settings = await getSettings();
-  return <CheckoutPageClient settings={settings} />;
+import { Bag } from "@/components/Bag";
+import { getSettings, getProducts } from "@/lib/data";
+export default async function Page() {
+  return (
+    <Bag
+      checkout
+      products={await getProducts()}
+      phone={(await getSettings()).whatsappNumber}
+    />
+  );
 }
-

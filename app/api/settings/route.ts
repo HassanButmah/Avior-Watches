@@ -1,14 +1,26 @@
-import { NextResponse } from 'next/server';
-import { getSettings } from '@/lib/data';
-
+import { getSettings, save } from "@/lib/data";
+import { authorized, failure } from "@/lib/admin";
+export const dynamic = "force-dynamic";
 export async function GET() {
-  return NextResponse.json({ ok: true, settings: await getSettings() });
+  return Response.json(await getSettings());
 }
-
-export async function PUT() {
-  // NOTE: Vercel has read-only filesystem.
-  // For production, replace this with a database (MongoDB, Supabase, PlanetScale).
-  // For now, return success response without actually writing to filesystem.
-  // The admin can add a database later.
-  return NextResponse.json({ success: true, ok: true, message: 'Demo mode - connect database for persistence' });
+export async function PUT(req: Request) {
+  if (!authorized()) return failure("Sign in first", 401);
+  const s = await req.json().catch(() => null);
+  if (
+    !s ||
+    typeof s.whatsappNumber !== "string" ||
+    !/^\d{8,15}$/.test(s.whatsappNumber) ||
+    typeof s.instagramHandle !== "string" ||
+    !/^\w[.\w]{0,29}$/.test(s.instagramHandle) ||
+    typeof s.announcementBar?.text !== "string" ||
+    typeof s.announcementBar.enabled !== "boolean"
+  )
+    return failure("Check phone digits and Instagram username.", 400);
+  try {
+    await save(0, s);
+    return Response.json({ ok: true });
+  } catch {
+    return failure();
+  }
 }

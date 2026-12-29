@@ -1,8 +1,4 @@
-import { getSettings } from '@/lib/data';
-import OrderSuccessClient from '@/components/OrderSuccessClient';
-
-export default async function OrderSuccessPage() {
-  const settings = await getSettings();
-  return <OrderSuccessClient settings={settings} />;
+import { redirect } from "next/navigation";
+export default function Page() {
+  redirect("/checkout");
 }
-

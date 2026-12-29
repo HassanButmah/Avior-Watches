@@ -1,6 +1,6 @@
-'use client';
-import { create } from 'zustand';
-import { createJSONStorage, persist } from 'zustand/middleware';
+"use client";
+import { create } from "zustand";
+import { createJSONStorage, persist } from "zustand/middleware";
 
 export interface CartItem {
   id: number;
@@ -14,7 +14,7 @@ export interface CartItem {
 interface CartStore {
   items: CartItem[];
   isDrawerOpen: boolean;
-  addItem: (item: Omit<CartItem, 'quantity'>) => void;
+  addItem: (item: Omit<CartItem, "quantity">) => void;
   removeItem: (id: number) => void;
   updateQuantity: (id: number, quantity: number) => void;
   clearCart: () => void;
@@ -48,7 +48,7 @@ export const useCartStore = create<CartStore>()(
         if (existing) {
           set({
             items: items.map((i) =>
-              i.id === item.id ? { ...i, quantity: i.quantity + 1 } : i
+              i.id === item.id ? { ...i, quantity: i.quantity + 1 } : i,
             ),
           });
         } else {
@@ -71,14 +71,18 @@ export const useCartStore = create<CartStore>()(
       openDrawer: () => set({ isDrawerOpen: true }),
       closeDrawer: () => set({ isDrawerOpen: false }),
 
-      total: () => get().items.reduce((sum, i) => sum + i.price * i.quantity, 0),
+      total: () =>
+        get().items.reduce((sum, i) => sum + i.price * i.quantity, 0),
       totalIls: (rate) => get().total() * rate,
       itemCount: () => get().items.reduce((sum, i) => sum + i.quantity, 0),
     }),
     {
-      name: 'avior-cart',
-      storage: createJSONStorage(() => (typeof window !== 'undefined' ? localStorage : noopStorage)),
+      name: "avior-cart-ils",
+      partialize: (state) => ({ items: state.items }),
+      storage: createJSONStorage(() =>
+        typeof window !== "undefined" ? localStorage : noopStorage,
+      ),
       skipHydration: true,
-    }
-  )
+    },
+  ),
 );

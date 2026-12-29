@@ -1,9 +1,9 @@
-'use client';
+"use client";
 
-import type { FormEvent } from 'react';
-import { useState } from 'react';
-import { useRouter } from 'next/navigation';
-import type { Settings } from '@/lib/types';
+import type { FormEvent } from "react";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import type { Settings } from "@/lib/types";
 
 export default function SettingsForm({ settings }: { settings: Settings }) {
   const router = useRouter();
@@ -14,27 +14,32 @@ export default function SettingsForm({ settings }: { settings: Settings }) {
     event.preventDefault();
     setSaving(true);
 
-    const response = await fetch('/api/settings', {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
+    const response = await fetch("/api/settings", {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify(state),
     });
 
     if (response.ok) {
       router.refresh();
-    }
-
+      alert("Saved");
+    } else alert((await response.json()).message);
     setSaving(false);
   }
 
   return (
-    <form onSubmit={onSubmit} className="grid gap-4 rounded-3xl border border-white/10 bg-carbon-card p-6">
+    <form
+      onSubmit={onSubmit}
+      className="grid gap-4 rounded-3xl border border-white/10 bg-carbon-card p-6"
+    >
       <div className="grid gap-4 md:grid-cols-2">
         <label className="grid gap-2">
           <span className="text-sm text-white/60">WhatsApp Number</span>
           <input
             value={state.whatsappNumber}
-            onChange={(e) => setState({ ...state, whatsappNumber: e.target.value })}
+            onChange={(e) =>
+              setState({ ...state, whatsappNumber: e.target.value })
+            }
             className="rounded-2xl border border-white/10 bg-carbon-deep px-4 py-3 text-white outline-none focus:border-gold"
           />
         </label>
@@ -42,30 +47,9 @@ export default function SettingsForm({ settings }: { settings: Settings }) {
           <span className="text-sm text-white/60">Instagram Handle</span>
           <input
             value={state.instagramHandle}
-            onChange={(e) => setState({ ...state, instagramHandle: e.target.value })}
-            className="rounded-2xl border border-white/10 bg-carbon-deep px-4 py-3 text-white outline-none focus:border-gold"
-          />
-        </label>
-      </div>
-
-      <div className="grid gap-4 md:grid-cols-2">
-        <label className="grid gap-2">
-          <span className="text-sm text-white/60">USD to ILS</span>
-          <input
-            value={state.usdToIls}
-            onChange={(e) => setState({ ...state, usdToIls: Number(e.target.value) })}
-            type="number"
-            step="0.01"
-            className="rounded-2xl border border-white/10 bg-carbon-deep px-4 py-3 text-white outline-none focus:border-gold"
-          />
-        </label>
-        <label className="grid gap-2">
-          <span className="text-sm text-white/60">Free Shipping Threshold</span>
-          <input
-            value={state.freeShippingThreshold}
-            onChange={(e) => setState({ ...state, freeShippingThreshold: Number(e.target.value) })}
-            type="number"
-            step="1"
+            onChange={(e) =>
+              setState({ ...state, instagramHandle: e.target.value })
+            }
             className="rounded-2xl border border-white/10 bg-carbon-deep px-4 py-3 text-white outline-none focus:border-gold"
           />
         </label>
@@ -78,7 +62,10 @@ export default function SettingsForm({ settings }: { settings: Settings }) {
           onChange={(e) =>
             setState({
               ...state,
-              announcementBar: { ...state.announcementBar, text: e.target.value },
+              announcementBar: {
+                ...state.announcementBar,
+                text: e.target.value,
+              },
             })
           }
           rows={3}
@@ -93,15 +80,22 @@ export default function SettingsForm({ settings }: { settings: Settings }) {
           onChange={(e) =>
             setState({
               ...state,
-              announcementBar: { ...state.announcementBar, enabled: e.target.checked },
+              announcementBar: {
+                ...state.announcementBar,
+                enabled: e.target.checked,
+              },
             })
           }
         />
         Show announcement bar
       </label>
 
-      <button type="submit" disabled={saving} className="btn-gold rounded-full px-5 py-3 text-sm disabled:opacity-60">
-        {saving ? 'Saving...' : 'Save settings'}
+      <button
+        type="submit"
+        disabled={saving}
+        className="btn-gold rounded-full px-5 py-3 text-sm disabled:opacity-60"
+      >
+        {saving ? "Saving..." : "Save settings"}
       </button>
     </form>
   );
